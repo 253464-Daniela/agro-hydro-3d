@@ -1,0 +1,24 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "PAR-DEMO-02",
+        "name": "Parcela Sur Ejemplo"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-99.1355, 19.4320],
+            [-99.1342, 19.4320],
+            [-99.1342, 19.4331],
+            [-99.1355, 19.4331],
+            [-99.1355, 19.4320]
+          ]
+        ]
+      }
+    }
+  ]
+}
