@@ -51,3 +51,61 @@ Este documento define el vocabulario técnico y de negocio estandarizado que deb
 * **Índice de Potencia de Flujo (`SPI` - Stream Power Index)**: Indicador físico ($a \cdot \tan\beta$) que mide el poder erosivo potencial del flujo superficial concentrado.
 * **Susceptibilidad (`SusceptibilityLevel`)**: Clasificación categórica configurable del riesgo potencial de inundación o erosión hídrica en una zona (`MUY_BAJA`, `BAJA`, `MEDIA`, `ALTA`, `MUY_ALTA`).
 * **Naturaleza del Dato (`DataOriginTag`)**: Distinción obligatoria y visible en toda la plataforma (`RF-06`) entre **Dato Medido** (observación directa en campo: topografía levantada, pluviómetro, muestreo edáfico) y **Resultado Estimado** (salida matemática derivada por interpolación o modelos hidrológicos).
+
+---
+
+## 5. Catálogo Completo de Abreviaturas y Siglas
+
+| Abreviatura | Significado | Descripción breve |
+| :--- | :--- | :--- |
+| **`AMC`** | *Antecedent Moisture Condition* | Condición de humedad antecedente del suelo (`AMC I`: seco, `AMC II`: normal, `AMC III`: húmedo/saturado). |
+| **`CN` / `CN_II`** | *Curve Number* | Número de Curva adimensional (`30–100`) del método SCS-CN que refleja escurrimiento potencial. |
+| **`COG`** | *Cloud-Optimized GeoTIFF* | Raster GeoTIFF optimizado con pirámides internas para lectura rápida vía HTTP/TiTiler. |
+| **`D8`** | *Deterministic 8-Neighbor* | Algoritmo de dirección de flujo en 8 celdas vecinas según máxima pendiente. |
+| **`DEM`** | *Digital Elevation Model* | Modelo Digital de Elevación matricial en `m.s.n.m.`. |
+| **`EPSG`** | *European Petroleum Survey Group* | Código estándar de sistema de referencia espacial (ej. `EPSG:4326` WGS84, `EPSG:32614` UTM). |
+| **`F`** | Infiltración estimada | Lámina de agua infiltrada en el suelo durante el evento (`mm`). |
+| **`GPS`** | *Global Positioning System* | Sistema de posicionamiento satelital usado en levantamientos de puntos `(lat, lon, m.s.n.m.)`. |
+| **`HSG`** | *Hydrologic Soil Group* | Grupo Hidrológico de Suelo USDA-NRCS (`A`: alta infiltración a `D`: muy baja). |
+| **`Ia`** | *Initial Abstraction* | Abstracción inicial (`Ia = λ · S`, por defecto `λ = 0.20`), retención previa al escurrimiento. |
+| **`IDW`** | *Inverse Distance Weighting* | Método de interpolación espacial inversa a la distancia para generar DEM desde puntos. |
+| **`IES`** | Índice de Susceptibilidad a Erosión | Índice normalizado (`0–100`) basado en `SPI` y factores `RUSLE`. |
+| **`ISI`** | Índice de Susceptibilidad a Inundación | Índice normalizado (`0–100`) basado en `TWI`, sumideros, flujo acumulado y `HSG`. |
+| **`JWT`** | *JSON Web Token* | Token firmado para autenticación sin estado en la API. |
+| **`m.s.n.m.`** | Metros sobre el nivel del mar | Unidad vertical estándar de elevación del terreno. |
+| **`OSM`** | *OpenStreetMap* | Mapa base colaborativo abierto utilizado en el visor 2D. |
+| **`P` / `P5`** | Precipitación / Lluvia 5 días | `P`: precipitación total del evento (`mm`); `P5`: lluvia acumulada de los 5 días previos. |
+| **`Q`** | Lámina de escurrimiento directo | Fracción de lluvia efectiva que escurre superficialmente (`mm`). |
+| **`Qp`** | Caudal pico (*Peak Discharge*) | Gasto máximo estimado en la salida de la parcela (`m³/s`). |
+| **`RBAC`** | *Role-Based Access Control* | Control de acceso basado en roles (`ADMIN`, `AGRO_TECH`, `HYDRO_ANALYST`, `PRODUCER`, `VIEWER`). |
+| **`RF` / `RN`** | Requerimiento Funcional / Regla de Negocio | Identificadores de trazabilidad en especificación y código (`RF-01..11`, `RN-*`). |
+| **`RN-TRA-01`** | Regla de Trazabilidad | Distinción obligatoria entre *Dato Medido* y *Resultado Estimado*. |
+| **`RUSLE`** | *Revised Universal Soil Loss Equation* | Ecuación revisada de pérdida de suelo (`R · K · LS · C · P`). |
+| **`SCS-CN`** | *Soil Conservation Service Curve Number* | Método estándar USDA para estimar lluvia efectiva y escurrimiento superficial. |
+| **`SIG` / `GIS`** | Sistema de Información Geográfica | Plataforma de captura, análisis y visualización de datos geoespaciales. |
+| **`SPI`** | *Stream Power Index* | Índice de potencia de flujo (`a · tan β`) asociado a erosión hídrica. |
+| **`SSE`** | *Server-Sent Events* | Canal de eventos en tiempo real para reportar progreso de procesamiento `GeoTIFF`. |
+| **`Tc`** | Tiempo de concentración | Tiempo de viaje del escurrimiento desde el punto más lejano hasta la salida (`min`). |
+| **`TIN`** | *Triangulated Irregular Network* | Red irregular de triángulos para interpolar superficies topográficas. |
+| **`TR-55`** | *Technical Release 55* | Manual USDA-NRCS con tablas de Número de Curva por uso de suelo y práctica. |
+| **`TWI`** | *Topographic Wetness Index* | Índice Topográfico de Humedad (`ln(a / tan β)`) para identificar zonas de acumulación. |
+| **`UTM`** | *Universal Transverse Mercator* | Proyección cartográfica métrica usada para calcular áreas (`ha`), distancias y pendientes. |
+| **`V`** | Volumen escurrido | Volumen total de escurrimiento en la parcela (`m³`). |
+| **`WGS84`** | *World Geodetic System 1984* | Datum geodésico global (`EPSG:4326`) usado en coordenadas `lat, lon`. |
+
+---
+
+## 6. Unidades de Medida y Formatos de Archivo
+
+| Abreviatura | Significado | Dónde aparece |
+| :--- | :--- | :--- |
+| **`mm`** | Milímetros (lámina de agua) | Precipitación acumulada (`P`), escurrimiento (`Q`) e infiltración (`F`); `1 mm = 1 L/m²`. |
+| **`mm/h`** | Milímetros por hora | Intensidad de lluvia (`I`) y tasa de infiltración del suelo. |
+| **`m` / `m²` / `m³`** | Metro / Metro cuadrado / Metro cúbico | Distancias, profundidad de sumideros, área base y volumen escurrido (`V`, `1 m³ = 1,000 L`). |
+| **`m³/s` / `L/s`** | Metros cúbicos o litros por segundo | Caudal pico máximo (`Qp`) estimado con el Método Racional. |
+| **`ha`** | Hectárea (`10,000 m²`) | Superficie de parcelas y áreas afectadas por nivel de riesgo. |
+| **`h` / `min`** | Horas / Minutos | Duración de tormentas (`h`) y tiempo de concentración (`Tc` en `min`). |
+| **`%` / `°`** | Porcentaje / Grados sexagesimales | Pendiente del terreno, cobertura vegetal y distribución porcentual de riesgo. |
+| **`lat` / `lon`** | Latitud / Longitud | Coordenadas geográficas en grados decimales (`WGS84`). |
+| **`CSV` / `XLSX` / `GeoJSON` / `GeoTIFF`** | Formatos de entrada/salida | Importación de puntos GPS, lluvias, polígonos de parcela, rasters DEM (`.tif`) y reportes. |
+| **`PDF` / `PNG`** | Formatos de reporte y lámina | Reporte técnico imprimible (`PDF`) y lámina cartográfica del visor 2D (`PNG`). |

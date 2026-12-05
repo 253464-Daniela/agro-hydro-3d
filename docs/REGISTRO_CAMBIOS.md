@@ -112,3 +112,14 @@ Este documento registra cualquier ajuste, desviación respecto a la documentaci�
 
 ### 2. Consola de Administración en Frontend
 - **`frontend/src/components/AdminConsoleModal.tsx` y `page.tsx`:** Botones **Admin** (solo `ADMIN`) y **Clave** (todos los usuarios) para gestión de usuarios, asignación de parcelas, visor de auditoría, disparo de respaldos y cambio de contraseña.
+
+---
+
+## [Cierre de Brechas] — Cumplimiento Total RF-01 a RF-11 (2026-12-05)
+
+- **`RF-02.8` (Pendientes `% / °`):** Selector de unidad porcentaje/grados en `Terrain3DViewer.tsx` con conversión trigonométrica $\arctan(\%/100)$.
+- **`RF-04.4` / `RF-04.10` (Fechas y filtro pluvial):** Filtros `year`, `month`, `day` en `GET /api/v1/rainfall/events` y selector de fecha + consulta por año/mes en `SimulationPanel.tsx`.
+- **`RF-05.7` / `RF-05.8` (Puntos de concentración):** Extracción de hasta 5 nodos `pour_point` en `drainage.py` y marcadores dedicados en `MapViewer2D.tsx`.
+- **`RF-08.6` / `RF-08.9` (Umbrales configurables y parcelas vecinas):** Parámetro `risk_thresholds` en `SimulationCreateRequest` / `hydro_engine.py` y detección PostGIS `ST_DWithin(..., 200 m)` de parcelas vecinas en `hydrology/router.py`.
+- **`RF-11.7` (Respaldo periódico):** Servicio `backup_cron` en `docker-compose.yml` con `pg_dump` diario y retención de 30 días en volumen `backups_data`.
+- **UI Limpia y Glosario (`frontend`):** Se eliminaron las etiquetas `(Fase 3)` / `(Fase 4)` en paneles y se agregó `GlossaryModal.tsx` accesible desde el encabezado (`Glosario`) para consultar todas las abreviaciones y términos técnicos (`DEM`, `COG`, `SCS-CN`, `AMC`, `TWI`, `SPI`, `RUSLE`, `HSG`, `TR-55`, etc.).

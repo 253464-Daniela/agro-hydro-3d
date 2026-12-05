@@ -124,7 +124,29 @@ services:
     depends_on:
       - backend
 
+  backup_cron:
+    image: postgres:16-alpine
+    container_name: agrohydro_backup_cron
+    restart: unless-stopped
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:-agrohydro_secret}
+    volumes:
+      - backups_data:/backups
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        while true; do
+          pg_dump -h postgis -U ${POSTGRES_USER:-agrohydro} -d ${POSTGRES_DB:-agrohydro} -F c -f /backups/agrohydro_$(date +%Y%m%d_%H%M%S).dump || true
+          find /backups -type f -mtime +30 -delete || true
+          sleep 86400
+        done
+    depends_on:
+      postgis:
+        condition: service_healthy
+
 volumes:
   postgis_data:
   redis_data:
   minio_data:
+  backups_data:
