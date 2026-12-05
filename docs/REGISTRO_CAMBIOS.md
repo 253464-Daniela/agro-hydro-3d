@@ -100,3 +100,15 @@ Este documento registra cualquier ajuste, desviación respecto a la documentaci�
 ### 3. Gráficas Científicas (`Apache ECharts`), Comparador *Split-View* y Reportes PDF (`RF-04.10`, `RF-09.7`, `RF-10.7`)
 - **`frontend/src/components/HydroChartsAndSplitView.tsx` y `page.tsx`:** Pestaña **Gráficas & Split** con Hietograma + Balance Hídrico, Hidrograma Triangular SCS, comparativa multi-escenario en `Apache ECharts` y comparador *Split-View* lado a lado con cálculo $\Delta$.
 - **`backend/src/modules/scenarios_reports/report_generator.py`:** Gráficas vectoriales nativas en `PDF` (barra proporcional de balance hídrico y barras semáforo de inundación/erosión).
+
+---
+
+## [Fase 8] — Consola ADMIN, RBAC Completo, Auditoría y Respaldos (2026-12-05)
+
+### 1. Autenticación, RBAC y Respaldos en Backend (`auth_users`)
+- **Flujo de sesión y contraseña (`RF-11.1`):** `POST /api/v1/auth/refresh`, `POST /api/v1/auth/logout` y `POST /api/v1/auth/change-password` con registro en `audit_logs`.
+- **Gestión de usuarios, accesos y bitácora (`RF-11.2` – `RF-11.5`):** `GET /api/v1/users`, `PATCH /api/v1/users/{id}`, `DELETE /api/v1/users/{id}/parcels/{parcel_id}` y `GET /api/v1/audit-logs` protegidos para rol `ADMIN`.
+- **Respaldos en MinIO (`RF-11.7`):** `GET /api/v1/admin/backups/status` y `POST /api/v1/admin/backups/trigger` generando snapshots en el bucket `agrohydro-backups`.
+
+### 2. Consola de Administración en Frontend
+- **`frontend/src/components/AdminConsoleModal.tsx` y `page.tsx`:** Botones **Admin** (solo `ADMIN`) y **Clave** (todos los usuarios) para gestión de usuarios, asignación de parcelas, visor de auditoría, disparo de respaldos y cambio de contraseña.
